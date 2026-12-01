@@ -222,6 +222,43 @@ btnRastrear.addEventListener('click', () => {
 
 $('radio-txt').textContent = RADIO_LLEGADA;
 
+// ===============================================================
+// Instalación de la PWA (botón + instrucciones)
+// ===============================================================
+const btnInstalar = $('btn-instalar');
+const ayudaInstalar = $('ayuda-instalar');
+let eventoInstalar = null;
+
+const yaInstalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+if (yaInstalada) {
+  ayudaInstalar.textContent = '✓ La app ya está instalada en este dispositivo.';
+} else if (esIOS) {
+  ayudaInstalar.textContent = 'En iPhone: abra en Safari, toque Compartir y luego «Agregar a pantalla de inicio».';
+} else {
+  ayudaInstalar.textContent = 'En Android: abra en Chrome y use el botón o el menú ⋮ → «Instalar app».';
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  eventoInstalar = e;
+  btnInstalar.hidden = false;
+});
+
+btnInstalar.addEventListener('click', async () => {
+  if (!eventoInstalar) return;
+  eventoInstalar.prompt();
+  const { outcome } = await eventoInstalar.userChoice;
+  if (outcome === 'accepted') btnInstalar.hidden = true;
+  eventoInstalar = null;
+});
+
+window.addEventListener('appinstalled', () => {
+  btnInstalar.hidden = true;
+  ayudaInstalar.textContent = '✓ App instalada. Búsquela en su pantalla de inicio.';
+});
+
 // Mostrar el mapa desde que carga la página
 iniciarMapa(VISTA_INICIAL.lat, VISTA_INICIAL.lng, VISTA_INICIAL.zoom);
 

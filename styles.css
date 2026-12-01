@@ -172,6 +172,19 @@ h1 em { font-weight: 500; color: var(--rojo); }
 
 .colofon { margin-top: 26px; padding-top: 14px; border-top: 3px double var(--tinta); text-align: center; font-size: 13px; font-style: italic; color: var(--tinta-suave); }
 
+/* Instalación / QR */
+.instalar-caja { display: flex; gap: 14px; align-items: center; }
+.qr {
+  width: 150px; height: 150px; flex: none;
+  padding: 6px; background: var(--papel);
+  border: 1.5px solid var(--tinta); box-shadow: 3px 3px 0 var(--tinta);
+  image-rendering: pixelated;
+}
+.instalar-texto { min-width: 0; }
+.instalar-texto .instruccion { margin-bottom: 10px; }
+#btn-instalar { width: 100%; }
+.nota-chica { margin-top: 8px; font-size: 13px; font-style: italic; color: var(--tinta-suave); }
+
 html { -webkit-text-size-adjust: 100%; }
 button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .ficha, .lamina { min-width: 0; }
@@ -218,6 +231,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 /* Celulares angostos */
 @media (max-width: 380px) {
   .acciones { grid-template-columns: 1fr; }
+  .instalar-caja { flex-direction: column; text-align: center; }
   .tabla div { flex-wrap: wrap; }
   .tabla dt::after { content: none; }
   .destino-valor { font-size: 16px; }

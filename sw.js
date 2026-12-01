@@ -1,14 +1,16 @@
 // Paso 7: Registro y caché en sw.js
 // El cascarón de la app carga aunque la conexión sea intermitente.
 
-const CACHE_NAME = 'geopwa-bitacora-v2';
+const CACHE_NAME = 'geopwa-bitacora-v3';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
-  './icon-192.png'
+  './icon-192.png',
+  './icon-512.png',
+  './qr-app.png'
 ];
 
 self.addEventListener('install', (e) => {
