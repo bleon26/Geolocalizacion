@@ -49,7 +49,7 @@ h1 em { font-weight: 500; color: var(--rojo); }
 /* Distribución */
 .cuerpo {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: 360px minmax(0, 1fr);
   gap: 32px;
   padding-top: 24px;
 }
@@ -172,12 +172,58 @@ h1 em { font-weight: 500; color: var(--rojo); }
 
 .colofon { margin-top: 26px; padding-top: 14px; border-top: 3px double var(--tinta); text-align: center; font-size: 13px; font-style: italic; color: var(--tinta-suave); }
 
+html { -webkit-text-size-adjust: 100%; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ficha, .lamina { min-width: 0; }
+
+/* Tableta */
+@media (max-width: 1000px) {
+  .cuerpo { grid-template-columns: 300px minmax(0, 1fr); gap: 24px; }
+}
+
 /* Celular */
 @media (max-width: 860px) {
   body { padding: 0; }
-  .hoja { border: 0; padding-top: 20px; }
-  .cuerpo { grid-template-columns: 1fr; }
-  .lamina { order: -1; }
-  #mapa { height: 52vh; }
+  .hoja {
+    border: 0; box-shadow: none; min-height: 100vh;
+    padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right))
+             calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  }
+  .portada { gap: 12px; padding-bottom: 12px; }
+  .rosa-vientos { width: 46px; height: 46px; }
   .volumen { font-size: 10px; letter-spacing: .06em; }
+  h1 { font-size: 26px; }
+
+  .cuerpo { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; }
+  .lamina { order: -1; }           /* el mapa primero */
+  .marco { padding: 6px; outline-offset: 3px; }
+  .carta-vacia { inset: 6px; }
+  #mapa { height: 55vh; height: 55svh; min-height: 300px; }
+  .pie-lamina { font-size: 12px; margin-top: 10px; }
+
+  .bloque { padding-bottom: 18px; margin-bottom: 18px; }
+  .titulo-bloque { font-size: 18px; }
+  .coordenadas { font-size: 15px; word-break: break-all; }
+  .tabla dd { font-size: 14px; }
+  .btn-sello { transform: none; }
+  .sello-borde { padding: 14px 10px; font-size: 15px; letter-spacing: .12em; }
+  .btn-linea { padding: 14px 8px; font-size: 13px; }  /* área táctil cómoda */
+  .bitacora { max-height: 180px; }
+  .colofon { font-size: 12px; }
+
+  /* Controles de Leaflet más grandes para el dedo */
+  .leaflet-touch .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; font-size: 20px; }
+}
+
+/* Celulares angostos */
+@media (max-width: 380px) {
+  .acciones { grid-template-columns: 1fr; }
+  .tabla div { flex-wrap: wrap; }
+  .tabla dt::after { content: none; }
+  .destino-valor { font-size: 16px; }
+}
+
+/* Celular en horizontal */
+@media (max-height: 500px) and (orientation: landscape) {
+  #mapa { height: 80vh; min-height: 220px; }
 }

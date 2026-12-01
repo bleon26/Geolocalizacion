@@ -1,7 +1,7 @@
 // Paso 7: Registro y caché en sw.js
 // El cascarón de la app carga aunque la conexión sea intermitente.
 
-const CACHE_NAME = 'geopwa-bitacora-v1';
+const CACHE_NAME = 'geopwa-bitacora-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -26,8 +26,21 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
-// Cache-first
+// Network-first para los archivos propios (siempre la versión más reciente,
+// con respaldo en caché si no hay conexión). Lo externo (mapas, Leaflet,
+// fuentes) va directo a la red.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  e.respondWith(
+    fetch(e.request)
+      .then((resp) => {
+        const copia = resp.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, copia));
+        return resp;
+      })
+      .catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html')))
+  );
 });

@@ -59,8 +59,12 @@ function anotar(lat, lng) {
 const iconoYo   = L.divIcon({ className: '', html: '<div class="pin-yo"></div>', iconSize: [26, 26], iconAnchor: [13, 13] });
 const iconoMeta = L.divIcon({ className: '', html: '<div class="pin-meta">✕</div>', iconSize: [34, 34], iconAnchor: [17, 17] });
 
-function iniciarMapa(lat, lng) {
-  map = L.map('mapa').setView([lat, lng], 16);
+// Vista inicial (UTXJ, Xicotepec de Juárez) para que el mapa se vea desde el inicio
+const VISTA_INICIAL = { lat: 20.2766, lng: -97.9608, zoom: 14 };
+let primeraUbicacion = true;
+
+function iniciarMapa(lat, lng, zoom = 16) {
+  map = L.map('mapa', { tap: true }).setView([lat, lng], zoom);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; OpenStreetMap'
@@ -72,6 +76,13 @@ function iniciarMapa(lat, lng) {
 
   map.on('click', (e) => fijarDestino(e.latlng.lat, e.latlng.lng)); // Reto
   $('carta-vacia').classList.add('oculta');
+
+  // En celular el contenedor cambia de tamaño (rotación, barra del navegador):
+  // Leaflet necesita recalcular para no mostrar el mapa gris o cortado.
+  const ajustar = () => map && map.invalidateSize();
+  window.addEventListener('resize', ajustar);
+  window.addEventListener('orientationchange', () => setTimeout(ajustar, 300));
+  setTimeout(ajustar, 200);
 }
 
 function mostrarPosicion(latitude, longitude, accuracy, centrar = true) {
@@ -89,7 +100,12 @@ function mostrarPosicion(latitude, longitude, accuracy, centrar = true) {
   else marcador = L.marker([latitude, longitude], { icon: iconoYo }).addTo(map)
     .bindPopup('Ubicación actual').openPopup();
 
-  if (centrar) map.setView([latitude, longitude], map.getZoom());
+  if (primeraUbicacion) {
+    map.setView([latitude, longitude], 17);
+    primeraUbicacion = false;
+  } else if (centrar) {
+    map.setView([latitude, longitude], map.getZoom());
+  }
   actualizarDistancia();
 }
 
@@ -194,7 +210,7 @@ btnRastrear.addEventListener('click', () => {
 
   watchId = navigator.geolocation.watchPosition((pos) => {
     const { latitude, longitude, accuracy } = pos.coords;
-    mostrarPosicion(latitude, longitude, accuracy, false);
+    mostrarPosicion(latitude, longitude, accuracy, true);
     ruta.addLatLng([latitude, longitude]);
     anotar(latitude, longitude);
   }, manejarError, OPCIONES_GPS);
@@ -205,6 +221,9 @@ btnRastrear.addEventListener('click', () => {
 });
 
 $('radio-txt').textContent = RADIO_LLEGADA;
+
+// Mostrar el mapa desde que carga la página
+iniciarMapa(VISTA_INICIAL.lat, VISTA_INICIAL.lng, VISTA_INICIAL.zoom);
 
 // ===============================================================
 // Paso 7: registro del Service Worker
