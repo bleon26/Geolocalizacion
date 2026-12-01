@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b2118">
+  <meta name="description" content="Bitácora de explorador - UTXJ IDGS Semana 13">
+  <title>GeoPWA · Bitácora de Expedición</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Paso 3: hoja de estilos de Leaflet.js -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="hoja">
+    <!-- Encabezado tipo portada -->
+    <header class="portada">
+      <img src="icon-192.png" alt="" class="rosa-vientos">
+      <div>
+        <p class="volumen">UTXJ · IDGS 10° · Expedición N.º 13</p>
+        <h1>Bitácora de <em>Exploración</em></h1>
+      </div>
+    </header>
+
+    <main class="cuerpo">
+      <!-- Columna izquierda: ficha de registro -->
+      <aside class="ficha">
+        <section class="bloque">
+          <h2 class="titulo-bloque"><span>I.</span> Posición actual</h2>
+
+          <!-- Paso 3: texto de coordenadas -->
+          <p id="coordenadas" class="coordenadas">Esperando coordenadas...</p>
+
+          <dl class="tabla">
+            <div><dt>Latitud</dt><dd id="dato-lat">— — —</dd></div>
+            <div><dt>Longitud</dt><dd id="dato-lng">— — —</dd></div>
+            <div><dt>Margen de error</dt><dd id="dato-precision">— — —</dd></div>
+            <div><dt>Hora de registro</dt><dd id="dato-hora">— — —</dd></div>
+          </dl>
+
+          <!-- Paso 3: botón principal -->
+          <button id="btn-ubicar" class="btn-sello">
+            <span class="sello-borde">Obtener Ubicación</span>
+          </button>
+          <p id="estado" class="nota" role="status" aria-live="polite">Pulse el sello para registrar su posición.</p>
+        </section>
+
+        <!-- Reto de ampliación -->
+        <section class="bloque">
+          <h2 class="titulo-bloque"><span>II.</span> Ruta al destino</h2>
+          <p class="instruccion">Marque el destino tocando el mapa. Al llegar a menos de <b id="radio-txt">30</b> metros el dispositivo vibrará.</p>
+
+          <div class="destino-caja">
+            <span class="destino-etq">Distancia restante</span>
+            <span id="distancia" class="destino-valor">sin destino</span>
+          </div>
+
+          <div class="acciones">
+            <button id="btn-rastrear" class="btn-linea">▶ Iniciar rastreo</button>
+            <button id="btn-vibrar" class="btn-linea">≋ Probar vibración</button>
+          </div>
+        </section>
+
+        <!-- Bitácora de puntos registrados -->
+        <section class="bloque">
+          <h2 class="titulo-bloque"><span>III.</span> Registro de puntos</h2>
+          <ol id="bitacora" class="bitacora">
+            <li class="vacio">Sin anotaciones todavía.</li>
+          </ol>
+        </section>
+      </aside>
+
+      <!-- Paso 3: contenedor del mapa -->
+      <section class="lamina">
+        <div class="marco">
+          <div id="mapa" aria-label="Mapa interactivo"></div>
+          <div id="carta-vacia" class="carta-vacia">
+            <img src="icon-192.png" alt="">
+            <p>Carta en blanco</p>
+            <small>Pulse el sello «Obtener Ubicación» para trazar el terreno.</small>
+          </div>
+          <span class="esquina e1"></span><span class="esquina e2"></span>
+          <span class="esquina e3"></span><span class="esquina e4"></span>
+        </div>
+        <p class="pie-lamina">Lámina 1 — Carta del terreno explorado · escala variable</p>
+      </section>
+    </main>
+
+    <footer class="colofon">Hecho a mano con Geolocation API, Leaflet.js y un Service Worker.</footer>
+  </div>
+
+  <!-- Paso 3: script de Leaflet.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
